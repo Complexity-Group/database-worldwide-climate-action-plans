@@ -47,7 +47,7 @@ function toPlan(r) {
 }
 
 const FIRST = 8; // plans shown before "Show all"
-let plans = [], hits = [], listed = 0;
+let plans = [], hits = [];
 const FILTERS = { level: (p) => [p.level], country: (p) => [p.country], state: (p) => [p.state], eco: (p) => p.eco, sector: (p) => p.sectors, topic: (p) => p.topics };
 
 function item(p) {
@@ -103,8 +103,7 @@ function start(live) {
     .map(([l, v, n]) => { const k = el('div', null, 'kpi'); k.append(el('div', l, 'l'), el('div', v, 'v'), el('div', n, 'n')); return k; }));
   $('#status').textContent = live ? `This page shows the live list from Complexity Group\'s Google Sheet, last updated on ${SAVED_ON}.` : `This page shows Complexity Group\'s list as of ${SAVED_ON}.`;
   const counties = new Set(plans.filter((p) => p.state === 'California' && p.level === 'County').map((p) => p.title)).size;
-  $('#coverage').textContent = (listed > plans.length ? `${plans.length} of the ${listed} entries on the list have a document, and the rest are not shown yet.` : `The database has ${plans.length} entries with a document.`)
-    + ` They cover ${plural(countries, 'country or territory', 'countries and territories')} and ${counties} of California\'s 58 counties.`;
+  $('#coverage').textContent = `The database links to ${plans.length} plans. They cover ${plural(countries, 'country or territory', 'countries and territories')} and ${counties} of California\'s 58 counties.`;
   search();
 }
 $('#form').addEventListener('input', search);
@@ -118,7 +117,6 @@ $('#clear').addEventListener('click', () => { $('#form').reset(); search(); $('#
       const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
       if (!res.ok) continue;
       const rows = parse(await res.text()).filter((r) => clean(r['Plan Name']));
-      listed = rows.length;
       plans = rows.filter((r) => /^https:/.test(clean(r['PDF Link']))).map(toPlan);
       if (plans.length) return start(live);
     } catch (e) { console.warn(e); }
