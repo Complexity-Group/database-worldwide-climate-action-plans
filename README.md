@@ -15,9 +15,9 @@ The tool allows users to:
 - Automatically update when the Google Sheet is modified
 
 ## How It Works
-- Data is stored in a public Google Sheet
-- The sheet is published as a CSV
-- JavaScript loads and parses the CSV using PapaParse
+- Data is stored in a Google Sheet
+- The page reads the data as a CSV
+- JavaScript loads and parses the CSV
 - Results are rendered dynamically on the page
 
 ## Files
@@ -25,10 +25,15 @@ The tool allows users to:
 | File | Contents |
 |---|---|
 | `index.html`, `app.js`, `styles.css` | The live page. No outside libraries. The Newsreader and Manrope typefaces are built in ([SIL Open Font License 1.1](https://openfontlicense.org)). |
-| `data/climate_action_plans.csv` | A copy of the sheet saved on December 26, 2026, used if the sheet cannot be reached |
+| `data/climate_action_plans.csv` | The entries that have a document, copied from the "Worldwide Database of Climate Action Plans" Google Sheet on December 26, 2026 |
 | `search.html` | The original search tool, made for embedding in Squarespace |
 | `CITATION.cff` | Citation details |
 | `LICENSE` | GNU General Public License v3.0 |
+
+## Data source
+The live page uses Complexity Group's "Worldwide Database of Climate Action Plans" Google Sheet, from the saved copy in `data/`. To switch to live updates, publish the sheet to the web as a CSV and paste its link into `LIVE_CSV` in `app.js`.
+
+`search.html` still reads an earlier test sheet with 24 plans.
 
 The live page merges a few spelling variants in the sheet, such as "Wetlands" and "Wetland", so that each tag appears once. The list is `SAME` in `app.js`.
 
@@ -42,7 +47,7 @@ The live page merges a few spelling variants in the sheet, such as "Wetlands" an
 4. Save and publish the site
 
 ## Updating Data
-No website changes are required to update the data.
+Once the page or tool is linked to a published sheet, no website changes are needed to update the data.
 Simply edit the Google Sheet and ensure the column headers remain unchanged.
 
 ## Technologies Used
@@ -59,7 +64,7 @@ Simply edit the Google Sheet and ensure the column headers remain unchanged.
 
 ## Research methods disclosure
 
-During the preparation of this page, Complexity Group used Claude (Claude Opus 5.6, Anthropic) on December 26, 2026 to assist with designing the page layout, writing the HTML, CSS and JavaScript code, checking the spreadsheet's tags and links, and drafting the explanatory text. After using this tool, the author reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
+During the preparation of this page, Complexity Group used Claude (Claude Opus 5.6, Anthropic) on December 26, 2026 to assist with designing the page layout, writing the HTML, CSS and JavaScript code, checking and correcting the spreadsheet's tags, names and links, and drafting the explanatory text. After using this tool, the author reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
 
 ## License
 
