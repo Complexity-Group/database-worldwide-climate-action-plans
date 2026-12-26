@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this database, please cite it."
+type: dataset
+title: "Worldwide Climate Action Plans"
+authors:
+  - name: "Complexity Group"
+license: GPL-3.0-only
+date-released: 2026-12-26
+url: "https://complexity-group.github.io/database-worldwide-climate-action-plans/"
+repository-code: "https://github.com/Complexity-Group/database-worldwide-climate-action-plans"

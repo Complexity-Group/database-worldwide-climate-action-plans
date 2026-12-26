@@ -1,5 +1,8 @@
-# climate-action-plan-search
-A lightweight, client-side search and filter tool that pulls Climate Action Plan data from Google Sheets and displays searchable results on a Squarespace website.
+# Worldwide Climate Action Plans
+
+**Live page:** https://complexity-group.github.io/database-worldwide-climate-action-plans/
+
+A lightweight, client-side search and filter tool that pulls Climate Action Plan data from Google Sheets and displays searchable results, either on the page above or on a Squarespace website.
 
 # Climate Action Plan Search Tool
 
@@ -17,8 +20,20 @@ The tool allows users to:
 - JavaScript loads and parses the CSV using PapaParse
 - Results are rendered dynamically on the page
 
-## Deployment
-This tool is designed to be embedded into a Squarespace site using a Code Block.
+## Files
+
+| File | Contents |
+|---|---|
+| `index.html`, `app.js`, `styles.css` | The live page. No outside libraries. The Newsreader and Manrope typefaces are built in ([SIL Open Font License 1.1](https://openfontlicense.org)). |
+| `data/climate_action_plans.csv` | A copy of the sheet saved on December 26, 2026, used if the sheet cannot be reached |
+| `search.html` | The original search tool, made for embedding in Squarespace |
+| `CITATION.cff` | Citation details |
+| `LICENSE` | GNU General Public License v3.0 |
+
+The live page merges a few spelling variants in the sheet, such as "Wetlands" and "Wetland", so that each tag appears once. The list is `SAME` in `app.js`.
+
+## Deployment of the embedded tool
+`search.html` is designed to be embedded into a Squarespace site using a Code Block.
 
 ### Steps:
 1. Publish the Google Sheet to the web as a CSV
@@ -34,6 +49,18 @@ Simply edit the Google Sheet and ensure the column headers remain unchanged.
 - HTML
 - CSS
 - JavaScript
-- PapaParse
+- PapaParse (`search.html` only)
 - Google Sheets
 - Squarespace
+
+## How to cite
+
+> Complexity Group. (2026). *Worldwide Climate Action Plans* [Database]. https://complexity-group.github.io/database-worldwide-climate-action-plans/
+
+## Research methods disclosure
+
+During the preparation of this page, Complexity Group used Claude (Claude Opus 5.6, Anthropic) on December 26, 2026 to assist with designing the page layout, writing the HTML, CSS and JavaScript code, checking the spreadsheet's tags and links, and drafting the explanatory text. After using this tool, the author reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
+
+## License
+
+GNU General Public License v3.0 only (SPDX: `GPL-3.0-only`). See `LICENSE`. The license does not cover the linked plans, which remain under their publishers' terms, or the built-in typefaces.

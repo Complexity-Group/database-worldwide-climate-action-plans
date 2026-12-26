@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worldwide Climate Action Plans</title>
+<meta name="description" content="A searchable database of climate action plans by place, ecosystem, sector and topic, with links to each document.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="top"><div class="bar"><a class="mark" href="#title">Worldwide Climate Action Plans</a><nav aria-label="Page sections"><a href="#find">Search</a><a href="#cover">Coverage</a><a href="#notes">Notes</a><a href="#cite">Cite</a></nav></div></div>
+<header class="hero w">
+<h1 id="title"><span>Worldwide</span><span class="it">Climate Action Plans</span></h1>
+<p>A searchable database of climate plans from countries, states, counties, cities and tribes, with a link to each document.</p>
+</header>
+<main>
+<div class="line"></div>
+<div class="intro w">
+<p class="eyebrow">In the database</p>
+<h2 class="big" id="headline">Climate action plans</h2>
+<p id="lede"></p>
+</div>
+<div class="frame">
+<section class="kpis line" id="kpis"></section>
+<section class="filters line" id="find">
+<p class="eyebrow"><b>01</b>Search</p>
+<form id="form" role="search">
+<label class="q" for="q">Find a plan</label>
+<input type="search" id="q" autocomplete="off" placeholder="Try: forest sea level">
+<div class="sel">
+<label for="level">Type of place<select id="level"><option value="">All types</option></select></label>
+<label for="country">Country<select id="country"><option value="">All countries</option></select></label>
+<label for="state">US state<select id="state"><option value="">All states</option></select></label>
+<label for="eco">Ecosystem<select id="eco"><option value="">All ecosystems</option></select></label>
+<label for="sector">Sector<select id="sector"><option value="">All sectors</option></select></label>
+<label for="topic">Topic<select id="topic"><option value="">All topics</option></select></label>
+</div>
+</form>
+</section>
+<section class="sec line" id="results">
+<div class="hd"><p class="eyebrow"><b>02</b>Results</p><h2 id="count" aria-live="polite">Loading plans</h2><p class="sub">Every word you type must appear somewhere in the plan's entry. The search covers the entries, not the text of the documents.</p><button class="csv" type="button" id="clear" hidden>Clear search and filters</button></div>
+<div class="bd"><ul class="res" id="list"></ul><button class="csv" type="button" id="more" hidden></button></div>
+</section>
+<div class="two" id="cover">
+<section class="sec line"><div class="hd"><p class="eyebrow"><b>03</b>Coverage</p><h2>Topics in the plans</h2><p class="sub">Number of plans tagged with each topic.</p></div><div class="bd"><div id="b-topics"></div></div></section>
+<section class="sec line"><div class="hd"><p class="eyebrow"><b>04</b>Coverage</p><h2>Sectors in the plans</h2><p class="sub">Number of plans tagged with each sector.</p></div><div class="bd"><div id="b-sectors"></div></div></section>
+</div>
+</div>
+<div class="end line"></div>
+</main>
+<footer>
+<dl class="frame">
+<div class="f line" id="notes"><dt>Coverage</dt><dd><p>The database is a growing collection, not a complete or representative list. Most entries so far are from California.</p></dd></div>
+<div class="f line"><dt>Documents</dt><dd><p>Some entries are related documents, such as a hazard mitigation plan, a vulnerability assessment or an energy plan. A plan may have been replaced since it was added, so check with the place that published it.</p></dd></div>
+<div class="f line"><dt>Tags</dt><dd><p>Tags come from the project&#39;s spreadsheet. A missing tag means that the topic was not recorded, not that the plan leaves it out.</p></dd></div>
+<div class="f line" id="cite"><dt>How to cite</dt><dd><p>Complexity Group. (2026). <em>Worldwide Climate Action Plans</em> [Database]. <a href="https://complexity-group.github.io/database-worldwide-climate-action-plans/">https://complexity-group.github.io/<wbr>database-worldwide-climate-action-plans/</a></p></dd></div>
+<div class="f line" id="disclosure"><dt>Research methods disclosure</dt><dd><p>During the preparation of this page, Complexity Group used Claude (Claude Opus 5.6, Anthropic) on December 26, 2026 to assist with designing the page layout, writing the HTML, CSS and JavaScript code, checking the spreadsheet's tags and links, and drafting the explanatory text. After using this tool, the author reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.</p></dd></div>
+<div class="f line"><dt>Sources</dt><dd><p>Each plan was published by the place it covers. <span id="status" role="status"></span></p></dd></div>
+<div class="f line"><dt>License</dt><dd><p><a href="https://github.com/Complexity-Group/database-worldwide-climate-action-plans/blob/HEAD/LICENSE">GNU General Public License v3.0</a>. The plans themselves remain under their publishers&#39; terms. <a href="https://github.com/Complexity-Group/database-worldwide-climate-action-plans">Source code and data</a>. See also <a href="https://complexity-group.github.io/dashboard-california-ecological-footprint/">California&#39;s Ecological Footprint</a>, <a href="https://complexity-group.github.io/dashboard-california-sustainable-population-per-ecoregion/">California ecoregion capacity</a> and <a href="https://complexity-group.github.io/dashboard-california-food-insecurity/">California&#39;s Food Insecurity</a>.</p></dd></div>
+</dl>
+<div class="end line"></div>
+</footer>
+<noscript>This page needs JavaScript.</noscript>
+<script src="app.js"></script>
+</body>
+</html>
