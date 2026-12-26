@@ -33,7 +33,7 @@ function parse(text) {
 function toPlan(r) {
   const full = clean(r['Plan Name']), tribe = clean(r.Tribe), city = clean(r.City), state = clean(r['US State']);
   const county = clean(r.County).replace(/ County$/i, '');
-  const country = clean(r.Country).replace(/^(.+), ((?:Democratic )?Republic of(?: the)?)$/, '$2 $1');
+  const country = (clean(r.Country).match(/\(([^)]+)\)$/) || [])[1] || clean(r.Country).replace(/^(Turkiye) Republic of$/, 'Türkiye').replace(/^(.+), ((?:Democratic )?Republic of(?: the)?)$/, '$2 $1');
   const level = city ? 'City' : county ? 'County' : tribe ? 'Tribe' : state ? 'State' : 'Country or territory';
   const year = clean(r['Publication Date']) || (full.match(/\((\d{4})\)$/) || [])[1] || '';
   // Names look like "Document name - place"; some are only the document name
@@ -47,7 +47,7 @@ function toPlan(r) {
 }
 
 const FIRST = 8; // plans shown before "Show all"
-let plans = [], hits = [];
+let plans = [], hits = [], listed = 0;
 const FILTERS = { level: (p) => [p.level], country: (p) => [p.country], state: (p) => [p.state], eco: (p) => p.eco, sector: (p) => p.sectors, topic: (p) => p.topics };
 
 function item(p) {
@@ -97,11 +97,14 @@ function start(live) {
   const topics = bars('#b-topics', (p) => p.topics); bars('#b-sectors', (p) => p.sectors);
   const countries = new Set(plans.map((p) => p.country).filter(Boolean)).size, count = (f) => plans.filter(f).length;
   $('#headline').replaceChildren(el('mark', plural(plans.length, 'climate plan')), ` from ${plural(countries, 'country or territory', 'countries and territories')}`);
-  $('#lede').textContent = 'Search by place, topic or any other word below, or pick a filter. The database grows as plans are added.';
+  $('#lede').textContent = 'Search by place, topic or any other word below, or pick a filter.';
   $('#kpis').replaceChildren(...[['Plans', plans.length, 'with a link to each document'], ['National and state', count((p) => p.level === 'Country or territory' || p.level === 'State'), 'for a whole country, territory or state'],
     ['Local and tribal', count((p) => ['County', 'City', 'Tribe'].includes(p.level)), 'for counties, cities and tribes'], ['Most common topic', topics[0]?.[1] ?? '–', topics[0] ? `plans tagged “${topics[0][0]}”` : '']]
     .map(([l, v, n]) => { const k = el('div', null, 'kpi'); k.append(el('div', l, 'l'), el('div', v, 'v'), el('div', n, 'n')); return k; }));
-  $('#status').textContent = live ? 'This page shows the live list from Complexity Group\'s Google Sheet.' : `This page shows Complexity Group\'s list as of ${SAVED_ON}.`;
+  $('#status').textContent = live ? `This page shows the live list from Complexity Group\'s Google Sheet, last updated on ${SAVED_ON}.` : `This page shows Complexity Group\'s list as of ${SAVED_ON}.`;
+  const counties = new Set(plans.filter((p) => p.state === 'California' && p.level === 'County').map((p) => p.title)).size;
+  $('#coverage').textContent = (listed > plans.length ? `${plans.length} of the ${listed} entries on the list have a document, and the rest are not shown yet.` : `The database has ${plans.length} entries with a document.`)
+    + ` They cover ${plural(countries, 'country or territory', 'countries and territories')} and ${counties} of California\'s 58 counties.`;
   search();
 }
 $('#form').addEventListener('input', search);
@@ -114,7 +117,9 @@ $('#clear').addEventListener('click', () => { $('#form').reset(); search(); $('#
     try {
       const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
       if (!res.ok) continue;
-      plans = parse(await res.text()).filter((r) => clean(r['Plan Name']) && /^https:/.test(clean(r['PDF Link']))).map(toPlan);
+      const rows = parse(await res.text()).filter((r) => clean(r['Plan Name']));
+      listed = rows.length;
+      plans = rows.filter((r) => /^https:/.test(clean(r['PDF Link']))).map(toPlan);
       if (plans.length) return start(live);
     } catch (e) { console.warn(e); }
   }

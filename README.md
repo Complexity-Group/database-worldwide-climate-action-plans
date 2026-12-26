@@ -37,6 +37,18 @@ The live page uses Complexity Group's "Worldwide Database of Climate Action Plan
 
 The live page merges a few spelling variants in the sheet, such as "Wetlands" and "Wetland", so that each tag appears once. The list is `SAME` in `app.js`.
 
+## File names
+Every PDF in the Drive folder follows one pattern, five parts joined by underscores:
+
+`PLACE-CODE_Place_Document_Year_LANGUAGE.pdf`
+
+For example, `KEN_Kenya_Nationally-Determined-Contribution_2025_EN.pdf` and `USA-CA_Kings-County_Regional-Climate-Action-Plan_2014_EN.pdf`.
+
+- **Place code:** the three-letter ISO country code, plus the state for places in the United States
+- **Year:** the publication year, or `nd` if the document has no known date
+- **Language:** the two-letter ISO code of the document's language
+- Words within a part are joined by hyphens, and only plain letters, digits, dots and hyphens are used
+
 ## Deployment of the embedded tool
 `search.html` is designed to be embedded into a Squarespace site using a Code Block.
 
@@ -64,7 +76,7 @@ Simply edit the Google Sheet and ensure the column headers remain unchanged.
 
 ## Research methods disclosure
 
-During the preparation of this page, Complexity Group used Claude (Claude Opus 5.6, Anthropic) on December 26, 2026 to assist with designing the page layout, writing the HTML, CSS and JavaScript code, reading documents to tag them, checking and correcting the spreadsheet's tags, names and links, and drafting the explanatory text. After using this tool, the author reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
+During the preparation of this page, Complexity Group used Claude (Claude Opus 5.6, Anthropic) on December 26, 2026 to assist with designing the page layout, writing the HTML, CSS and JavaScript code, finding documents online, reading them to add tags and publication years, naming the files, checking and correcting the spreadsheet's names and links, and drafting the explanatory text. After using this tool, the author reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
 
 ## License
 
