@@ -31,7 +31,7 @@ The tool allows users to:
 | `LICENSE` | GNU General Public License v3.0 |
 
 ## Data source
-The live page uses Complexity Group's "Worldwide Database of Climate Action Plans" Google Sheet, from the saved copy in `data/`. To switch to live updates, publish the sheet to the web as a CSV and paste its link into `LIVE_CSV` in `app.js`.
+The live page uses Complexity Group's "Worldwide Database of Climate Action Plans" Google Sheet and reads its `Database` tab live. The sheet must stay viewable by anyone with the link. If it cannot be read, the page uses the saved copy in `data/`. Rows without a PDF link are not shown.
 
 `search.html` still reads an earlier test sheet with 24 plans.
 
@@ -47,7 +47,7 @@ The live page merges a few spelling variants in the sheet, such as "Wetlands" an
 4. Save and publish the site
 
 ## Updating Data
-Once the page or tool is linked to a published sheet, no website changes are needed to update the data.
+No website changes are needed to update the live page.
 Simply edit the Google Sheet and ensure the column headers remain unchanged.
 
 ## Technologies Used
@@ -64,7 +64,7 @@ Simply edit the Google Sheet and ensure the column headers remain unchanged.
 
 ## Research methods disclosure
 
-During the preparation of this page, Complexity Group used Claude (Claude Opus 5.6, Anthropic) on December 26, 2026 to assist with designing the page layout, writing the HTML, CSS and JavaScript code, checking and correcting the spreadsheet's tags, names and links, and drafting the explanatory text. After using this tool, the author reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
+During the preparation of this page, Complexity Group used Claude (Claude Opus 5.6, Anthropic) on December 26, 2026 to assist with designing the page layout, writing the HTML, CSS and JavaScript code, reading documents to tag them, checking and correcting the spreadsheet's tags, names and links, and drafting the explanatory text. After using this tool, the author reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
 
 ## License
 

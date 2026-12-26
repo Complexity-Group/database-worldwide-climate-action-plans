@@ -1,10 +1,10 @@
 'use strict';
 // The list comes from Complexity Group's "Worldwide Database of Climate Action Plans" Google Sheet.
-// For live updates: in the sheet, use File > Share > Publish to web (CSV), then paste that link here.
-const LIVE_CSV = '';
+// The sheet is read live, so it must stay viewable by anyone with the link. If it can't be read, the saved copy is used.
+const LIVE_CSV = 'https://docs.google.com/spreadsheets/d/1WPhG3RhsqLI_gF92wrfnA4-otBluKeudzkTijYJ2VNw/export?format=csv&gid=86603214';
 const SAVED_CSV = 'data/climate_action_plans.csv';
 const SAVED_ON = 'December 26, 2026';
-const SOURCES = [...(LIVE_CSV ? [[LIVE_CSV, true]] : []), [SAVED_CSV, false]];
+const SOURCES = [[LIVE_CSV, true], [SAVED_CSV, false]];
 // Spelling variants in the sheet, merged so that each tag appears once in the filters
 const SAME = { wetlands: 'Wetland', floodplains: 'Floodplain', coasta: 'Coastal', watshoe: 'Washoe', mountains: 'Mountain', grasslands: 'Grassland', 'food systems': 'Food' };
 
