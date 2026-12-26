@@ -65,8 +65,10 @@ function search() {
   const terms = $('#q').value.toLowerCase().split(/\s+/).filter(Boolean);
   const on = Object.entries(FILTERS).filter(([id]) => $('#' + id).value);
   hits = plans.filter((p) => terms.every((t) => p.text.includes(t)) && on.every(([id, get]) => get(p).includes($('#' + id).value)));
+  // Nothing is listed until the visitor types a word or picks a filter
+  $('#results').hidden = !(terms.length || on.length);
+  if ($('#results').hidden) return $('#list').replaceChildren();
   $('#count').textContent = hits.length === plans.length ? `All ${plans.length} plans` : hits.length ? `${plural(hits.length, 'plan')} found` : 'No plans found';
-  $('#clear').hidden = !(terms.length || on.length);
   show(FIRST);
 }
 function show(n) {
@@ -94,9 +96,8 @@ function start(live) {
   }
   const topics = bars('#b-topics', (p) => p.topics); bars('#b-sectors', (p) => p.sectors);
   const countries = new Set(plans.map((p) => p.country).filter(Boolean)).size, count = (f) => plans.filter(f).length;
-  const byState = [...plans.reduce((m, p) => (p.state ? m.set(p.state, (m.get(p.state) || 0) + 1) : m), new Map())].sort((a, b) => b[1] - a[1])[0];
   $('#headline').replaceChildren(el('mark', plural(plans.length, 'climate plan')), ` from ${plural(countries, 'country or territory', 'countries and territories')}`);
-  $('#lede').textContent = byState ? `So far, ${byState[1]} of the ${plans.length} are from ${byState[0]}. The database grows as plans are added.` : 'The database grows as plans are added.';
+  $('#lede').textContent = 'Search by place, topic or any other word below, or pick a filter. The database grows as plans are added.';
   $('#kpis').replaceChildren(...[['Plans', plans.length, 'with a link to each document'], ['National and state', count((p) => p.level === 'Country or territory' || p.level === 'State'), 'for a whole country, territory or state'],
     ['Local and tribal', count((p) => ['County', 'City', 'Tribe'].includes(p.level)), 'for counties, cities and tribes'], ['Most common topic', topics[0]?.[1] ?? '–', topics[0] ? `plans tagged “${topics[0][0]}”` : '']]
     .map(([l, v, n]) => { const k = el('div', null, 'kpi'); k.append(el('div', l, 'l'), el('div', v, 'v'), el('div', n, 'n')); return k; }));
@@ -104,7 +105,7 @@ function start(live) {
   search();
 }
 $('#form').addEventListener('input', search);
-$('#form').addEventListener('submit', (e) => { e.preventDefault(); search(); $('#results').scrollIntoView(); });
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); search(); if (!$('#results').hidden) $('#results').scrollIntoView(); });
 $('#more').addEventListener('click', () => { show(Infinity); $('#list').children[FIRST].querySelector('a')?.focus({ preventScroll: true }); });
 $('#clear').addEventListener('click', () => { $('#form').reset(); search(); $('#q').focus(); });
 
@@ -117,5 +118,5 @@ $('#clear').addEventListener('click', () => { $('#form').reset(); search(); $('#
       if (plans.length) return start(live);
     } catch (e) { console.warn(e); }
   }
-  $('#count').textContent = 'The plans could not be loaded. Please try again later.';
+  $('#lede').textContent = 'The plans could not be loaded. Please try again later.';
 })();

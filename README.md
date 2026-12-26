@@ -31,7 +31,7 @@ The tool allows users to:
 | `LICENSE` | GNU General Public License v3.0 |
 
 ## Data source
-The live page uses Complexity Group's "Worldwide Database of Climate Action Plans" Google Sheet and reads its `Database` tab live. The sheet must stay viewable by anyone with the link. If it cannot be read, the page uses the saved copy in `data/`. Rows without a PDF link are not shown.
+The live page uses Complexity Group's "Worldwide Database of Climate Action Plans" Google Sheet and reads its `Database` tab live. The sheet must stay viewable by anyone with the link. If it cannot be read, the page uses the saved copy in `data/`. Rows without a PDF link are not shown. The page lists results only after a visitor types a word or picks a filter.
 
 `search.html` still reads an earlier test sheet with 24 plans.
 
