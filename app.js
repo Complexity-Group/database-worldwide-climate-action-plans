@@ -6,7 +6,7 @@ const SAVED_CSV = 'data/climate_action_plans.csv';
 const SAVED_ON = 'December 26, 2026';
 const SOURCES = [[LIVE_CSV, true], [SAVED_CSV, false]];
 // Spelling variants in the sheet, merged so that each tag appears once in the filters
-const SAME = { wetlands: 'Wetland', floodplains: 'Floodplain', coasta: 'Coastal', watshoe: 'Washoe', mountains: 'Mountain', grasslands: 'Grassland', 'food systems': 'Food' };
+const SAME = { mountainous: 'Mountain Communities', wui: 'Wildland-Urban Interface', wetlands: 'Wetland', floodplains: 'Floodplain', coasta: 'Coastal', watshoe: 'Washoe', mountains: 'Mountain', grasslands: 'Grassland', 'food systems': 'Food' };
 
 const $ = (q) => document.querySelector(q);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -41,7 +41,7 @@ function toPlan(r) {
   const p = { level, country, state, doc, year, link: clean(r['PDF Link']),
     title: { City: city, County: `${county} County`, Tribe: `${tribe} Tribe`, State: state, 'Country or territory': country }[level],
     place: [level === 'City' && county && `${county} County`, level !== 'State' && state, level !== 'Country or territory' && country].filter(Boolean).join(', '),
-    tribes: tags(r.Tribe), eco: tags(r['Terrestrial Ecosystem'], r['Aquatic Ecosystem']), land: tags(r['Human Landscape']), sectors: tags(r.Sectors), topics: tags(r.Topics) };
+    tribes: tags(r.Tribe), eco: tags(r['Terrestrial Ecosystem'], r['Aquatic Ecosystem']), land: tags(r['Human Landscape']), sectors: tags(r.Sectors), topics: tags(r['Challenges and Responses'] || r.Topics) };
   p.text = [full, r.Continent, country, state, county, city, p.title, p.level, year, ...p.tribes, ...p.eco, ...p.land, ...p.sectors, ...p.topics].join(' ').toLowerCase();
   return p;
 }
@@ -57,7 +57,7 @@ function item(p) {
     const a = el('a', 'Open PDF ↗'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', `Open PDF: ${p.title}, ${p.doc} (opens in a new tab)`); li.append(a);
   }
   const dl = el('dl');
-  for (const [k, v] of [['Topics', p.topics], ['Sectors', p.sectors], ['Ecosystems', p.eco], ['Landscape', p.land], ['Tribes', p.level === 'Tribe' ? [] : p.tribes]]) if (v.length) dl.append(el('dt', k), el('dd', v.join(', ')));
+  for (const [k, v] of [['Challenges and responses', p.topics], ['Sectors', p.sectors], ['Ecosystems', p.eco], ['Human landscapes', p.land], ['Tribes', p.level === 'Tribe' ? [] : p.tribes]]) if (v.length) dl.append(el('dt', k), el('dd', v.join(', ')));
   li.append(dl.children.length ? dl : el('p', 'Not tagged yet', 'pl'));
   return li;
 }
@@ -97,9 +97,9 @@ function start(live) {
   const topics = bars('#b-topics', (p) => p.topics); bars('#b-sectors', (p) => p.sectors);
   const countries = new Set(plans.map((p) => p.country).filter(Boolean)).size, count = (f) => plans.filter(f).length;
   $('#headline').replaceChildren(el('mark', plural(plans.length, 'climate plan')), ` from ${plural(countries, 'country or territory', 'countries and territories')}`);
-  $('#lede').textContent = 'Search by place, topic or any other word below, or pick a filter.';
+  $('#lede').textContent = 'Search by place, subject or any other word below, or pick a filter.';
   $('#kpis').replaceChildren(...[['Plans', plans.length, 'with a link to each document'], ['National and state', count((p) => p.level === 'Country or territory' || p.level === 'State'), 'for a whole country, territory or state'],
-    ['Local and tribal', count((p) => ['County', 'City', 'Tribe'].includes(p.level)), 'for counties, cities and tribes'], ['Most common topic', topics[0]?.[1] ?? '–', topics[0] ? `plans tagged “${topics[0][0]}”` : '']]
+    ['Local and tribal', count((p) => ['County', 'City', 'Tribe'].includes(p.level)), 'for counties, cities and tribes'], ['Most common challenge or response', topics[0]?.[1] ?? '–', topics[0] ? `plans tagged “${topics[0][0]}”` : '']]
     .map(([l, v, n]) => { const k = el('div', null, 'kpi'); k.append(el('div', l, 'l'), el('div', v, 'v'), el('div', n, 'n')); return k; }));
   $('#status').textContent = live ? `This page shows the live list from Complexity Group\'s Google Sheet, last updated on ${SAVED_ON}.` : `This page shows Complexity Group\'s list as of ${SAVED_ON}.`;
   const counties = new Set(plans.filter((p) => p.state === 'California' && p.level === 'County').map((p) => p.title)).size;

@@ -10,7 +10,7 @@ This project provides a searchable and filterable interface for Climate Action P
 
 The tool allows users to:
 - Search plans using multiple keywords
-- Filter by location, ecosystem, topic, and country
+- Filter by location, ecosystem, sector, challenge or response, and country
 - Open linked Climate Action Plan PDFs
 - Automatically update when the Google Sheet is modified
 
