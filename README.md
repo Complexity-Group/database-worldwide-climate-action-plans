@@ -26,6 +26,7 @@ The tool allows users to:
 |---|---|
 | `index.html`, `app.js`, `styles.css` | The live page. No outside libraries. The Newsreader and Manrope typefaces are built in ([SIL Open Font License 1.1](https://openfontlicense.org)). |
 | `data/climate_action_plans.csv` | The entries that have a document, copied from the "Worldwide Database of Climate Action Plans" Google Sheet on December 26, 2026 |
+| `team/` | Photos of the development team, shown on the live page |
 | `search.html` | The original search tool, made for embedding in Squarespace |
 | `CITATION.cff` | Citation details |
 | `LICENSE` | GNU General Public License v3.0 |
@@ -70,6 +71,12 @@ Simply edit the Google Sheet and ensure the column headers remain unchanged.
 - Google Sheets
 - Squarespace
 
+## Database Development Team
+
+**Principal Investigator:** [Dr. Garry Sotnik](https://www.linkedin.com/in/garry-sotnik/)
+
+**Developers:** [Sedin Basic](https://www.linkedin.com/in/sedinbasic/), [Skyler Chan](https://www.linkedin.com/in/skylernchan/), [Matthew Guo](https://www.linkedin.com/in/matthewhguo/), [Ayanna Pizano](https://www.linkedin.com/in/ayanna-pizano-2169162a0/), [Leon Tang](https://www.linkedin.com/in/leontang822/)
+
 ## How to cite
 
 > Complexity Group. (2026). *Worldwide Climate Action Plans* [Database]. https://complexity-group.github.io/database-worldwide-climate-action-plans/
@@ -80,4 +87,4 @@ During the preparation of this page, Complexity Group used Claude (Claude Opus 5
 
 ## License
 
-GNU General Public License v3.0 only (SPDX: `GPL-3.0-only`). See `LICENSE`. The license does not cover the linked plans, which remain under their publishers' terms, or the built-in typefaces.
+GNU General Public License v3.0 only (SPDX: `GPL-3.0-only`). See `LICENSE`. The license does not cover the linked plans, which remain under their publishers' terms, the team photos, or the built-in typefaces.
