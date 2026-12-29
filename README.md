@@ -1,6 +1,6 @@
 # Worldwide Climate Action Plans
 
-**Live page:** https://complexity-group.github.io/database-worldwide-climate-action-plans/
+**Live page:** https://www.complexitygroup.org/database-worldwide-climate-action-plans/
 
 A lightweight, client-side search and filter tool that pulls Climate Action Plan data from Google Sheets and displays searchable results, either on the page above or on a Squarespace website.
 
@@ -79,7 +79,7 @@ Simply edit the Google Sheet and ensure the column headers remain unchanged.
 
 ## How to cite
 
-> Complexity Group. (2026). *Worldwide Climate Action Plans* [Database]. https://complexity-group.github.io/database-worldwide-climate-action-plans/
+> Complexity Group. (2026). *Worldwide Climate Action Plans* [Database]. https://www.complexitygroup.org/database-worldwide-climate-action-plans/
 
 ## Research methods disclosure
 
