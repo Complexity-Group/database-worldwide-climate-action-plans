@@ -83,7 +83,7 @@ Simply edit the Google Sheet and ensure the column headers remain unchanged.
 
 ## Research methods disclosure
 
-During the preparation of this page, Complexity Group used Claude (Claude Opus 5.6, Anthropic) to assist with designing the page layout, writing the HTML, CSS and JavaScript code, finding documents online, reading them to add tags and publication years, naming the files, checking and correcting the spreadsheet's names and links, and drafting the explanatory text. After using this tool, Complexity Group reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
+Complexity Group used Claude (Opus 5.6, Anthropic) to create the current 2.0 version of the database and webpage, and to find missing documents and categorize them.
 
 ## License
 
