@@ -71,9 +71,11 @@ Simply edit the Google Sheet and ensure the column headers remain unchanged.
 - Google Sheets
 - Squarespace
 
-## Database Development Team
+## Principal Investigator
 
-**Principal Investigator:** [Dr. Garry Sotnik](https://www.linkedin.com/in/garry-sotnik/)
+[Dr. Garry Sotnik](https://www.linkedin.com/in/garry-sotnik/), shown with photo at the top of the page.
+
+## Database Development Team
 
 **Developers:** [Sedin Basic](https://www.linkedin.com/in/sedinbasic/), [Skyler Chan](https://www.linkedin.com/in/skylernchan/), [Matthew Guo](https://www.linkedin.com/in/matthewhguo/), [Ayanna Pizano](https://www.linkedin.com/in/ayanna-pizano-2169162a0/), [Leon Tang](https://www.linkedin.com/in/leontang822/)
 
@@ -81,7 +83,7 @@ Simply edit the Google Sheet and ensure the column headers remain unchanged.
 
 > Complexity Group. (2026). *Worldwide Climate Action Plans* [Database]. https://www.complexitygroup.org/database-worldwide-climate-action-plans/
 
-## Research methods disclosure
+## Acknowledgments
 
 Complexity Group used Claude (Opus 5.6, Anthropic) to create the current 2.0 version of the database and webpage, and to find missing documents and categorize them.
 
