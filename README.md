@@ -83,7 +83,7 @@ Simply edit the Google Sheet and ensure the column headers remain unchanged.
 
 > Complexity Group. (2026). *Worldwide Climate Action Plans* [Database]. https://www.complexitygroup.org/database-worldwide-climate-action-plans/
 
-## Acknowledgments
+## Acknowledgements
 
 Complexity Group used Claude (Opus 5.6, Anthropic) to create the current 2.0 version of the database and webpage, and to find missing documents and categorize them.
 
