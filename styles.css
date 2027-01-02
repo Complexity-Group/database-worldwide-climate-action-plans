@@ -160,3 +160,6 @@ html{scroll-padding-top:63px}main [id][id]{scroll-margin-top:0!important}
 .intro .cols>p{color:var(--ink2);font-size:1.08rem;max-width:none}.intro .cols>p:first-child{margin-top:0}
 @media(max-width:860px){.intro .cols{columns:1}}
 .intro .cols>p{break-inside:avoid}
+/* Four lines or fewer: first column only */
+.intro .cols.one{columns:1}.intro .cols.one>p{max-width:calc(50% - 28px)}
+@media(max-width:860px){.intro .cols.one>p{max-width:none}}

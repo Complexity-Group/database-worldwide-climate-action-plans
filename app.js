@@ -123,3 +123,8 @@ $('#clear').addEventListener('click', () => { $('#form').reset(); search(); $('#
   }
   $('#lede').textContent = 'The plans could not be loaded. Please try again later.';
 })();
+
+// Introduction text: four lines or fewer stay in the first column; longer text runs in two.
+function fitIntro(c){c.classList.add('one');let n=0;for(const p of c.children)n+=Math.round(p.offsetHeight/parseFloat(getComputedStyle(p).lineHeight));c.classList.toggle('one',n<=4)}
+const introSizes=new ResizeObserver(es=>requestAnimationFrame(()=>es.forEach(e=>fitIntro(e.target))));
+document.querySelectorAll('.intro .cols').forEach(c=>introSizes.observe(c));
